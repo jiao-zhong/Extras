@@ -14,7 +14,7 @@
     },
     "uninstaller": {
         "script": [
-            "$uninstaller = Join-Path (Join-Path $env:LOCALAPPDATA 'Programs\鼠标变鼠器') '卸载.exe'",
+            "$uninstaller = [IO.Path]::Combine($env:LOCALAPPDATA, 'Programs', '鼠标变鼠器', '卸载.exe')",
             "if (Test-Path -LiteralPath $uninstaller) { Start-Process -FilePath $uninstaller -ArgumentList '/S' -Wait }"
         ]
     },
